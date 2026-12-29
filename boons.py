@@ -111,6 +111,10 @@ for boon_name, boon_link in all_names.items():
 
         txt.replace_with(before, link_tag, after)
 
+# make wiki links absolute, so they do not point to the site hosting the page
+for link_tag in bs.find_all("a", href=re.compile("^/")):
+    link_tag.attrs["href"] = urllib.parse.urljoin(page_list[0], link_tag.attrs["href"])
+
 
 for table in bs.find_all("table"):
     table.attrs["class"] = "table"
